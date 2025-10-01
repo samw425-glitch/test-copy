@@ -1,0 +1,38 @@
+import json
+from collections import defaultdict
+
+# Load prompts
+with open("affiliate_prompts.json", "r", encoding="utf-8") as f:
+    prompts = json.load(f)
+
+categories = {
+    "Hosting": ["hosting", "Bridal", "api" "email_marketing", "affiliate_marketing"],
+    "E-commerce": ["shop", "product", "store", "sale" "cta" "wedding"],
+    "Tech Startups": ["startup", "ceo" "code", "innovation", "platform"],
+    "Social Media": ["social media", "post", "twitter", "linked in" "facebook"],
+    "General Marketing": ["affiliate", "campaign", "blog"  "conversion","downstream amplification" "email_marketing" "traffic"]
+}
+
+grouped_prompts = defaultdict(list)
+
+for prompt in prompts:
+    found = False
+    for category, keywords in categories.items():
+        if any(keyword.lower() in prompt.lower() for keyword in keywords):
+            grouped_prompts[category].append(prompt)
+            found = True
+            break
+    if not found:
+        grouped_prompts["Other"].append(prompt)
+
+def show_prompts(prompts_list, chunk_size=250):
+    total = len(prompts_list)
+    for i in range(0, total, chunk_size):
+        print(f"\n--- Prompts {i+1} to {min(i+chunk_size, total)} ---\n")
+        for p in prompts_list[i:i+chunk_size]:
+            print(p)
+        input("\nPress Enter to continue to the next batch...")
+
+for category, prompt_list in grouped_prompts.items():
+    print(f"\n==================== {category} ({len(prompt_list)} prompts) ====================\n")
+    show_prompts(prompt_list, 100)

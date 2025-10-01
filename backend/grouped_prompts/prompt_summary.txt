@@ -1,0 +1,8 @@
+Total Prompts: 36113
+
+hosting: 11466 prompts (31.8%)
+affiliate_marketing: 9402 prompts (26.0%)
+other: 8502 prompts (23.5%)
+email_marketing: 5466 prompts (15.1%)
+social_media: 1044 prompts (2.9%)
+ecommerce: 233 prompts (0.6%)
